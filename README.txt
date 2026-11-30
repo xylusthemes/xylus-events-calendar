@@ -2,9 +2,9 @@
 Contributors: xylus, Rajat1192  
 Tags: calendar, event calendar, eventbrite, meetup, facebook
 Requires at least: 6.4  
-Tested up to: 7.1 
+Tested up to: 7.2 
 Requires PHP: 8.0 
-Stable tag: 1.1.6  
+Stable tag: 1.1.7  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -179,6 +179,11 @@ Use the following shortcodes to display events on your website:
 ---
 
 == 📜 Changelog ==
+
+= 1.1.7 =
+* FIXED: Recurring event dates in widgets and long text overflow in the event description.
+* IMPROVEMENTS: Added date range display support in the single event header for multi-day events.
+* IMPROVEMENTS: Added compatibility support for WordPress 7.2.
 
 = 1.1.6 =
 * FIXED: Duplicate map display issue on the single event details page.
