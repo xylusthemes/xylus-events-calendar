@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T05:48:41+00:00\n"
+"POT-Creation-Date: 2026-11-30T07:15:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: xylus-events-calendar\n"
@@ -50,15 +50,15 @@ msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:336
 #: includes/admin/class-xylus-events-calendar-cpt.php:247
-#: includes/admin/class-xylus-events-calendar-widgets.php:583
-#: includes/admin/class-xylus-events-calendar-widgets.php:719
+#: includes/admin/class-xylus-events-calendar-widgets.php:683
+#: includes/admin/class-xylus-events-calendar-widgets.php:819
 #: templates/archive-eec_events.php:69
 msgid "All Categories"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:345
 #: includes/admin/class-xylus-events-calendar-cpt.php:398
-#: includes/admin/class-xylus-events-calendar-widgets.php:738
+#: includes/admin/class-xylus-events-calendar-widgets.php:838
 #: templates/archive-eec_events.php:78
 msgid "All Collections"
 msgstr ""
@@ -854,81 +854,81 @@ msgstr ""
 msgid "No upcoming events found."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:569
-#: includes/admin/class-xylus-events-calendar-widgets.php:707
+#: includes/admin/class-xylus-events-calendar-widgets.php:669
+#: includes/admin/class-xylus-events-calendar-widgets.php:807
 msgid "Title:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:576
-#: includes/admin/class-xylus-events-calendar-widgets.php:714
+#: includes/admin/class-xylus-events-calendar-widgets.php:676
+#: includes/admin/class-xylus-events-calendar-widgets.php:814
 msgid "Select Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:595
+#: includes/admin/class-xylus-events-calendar-widgets.php:695
 msgid "Number of events to show:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:601
+#: includes/admin/class-xylus-events-calendar-widgets.php:701
 msgid "Select Style:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:603
+#: includes/admin/class-xylus-events-calendar-widgets.php:703
 msgid "Style 1 (List)"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:604
+#: includes/admin/class-xylus-events-calendar-widgets.php:704
 msgid "Style 2 (Card Grid)"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:605
+#: includes/admin/class-xylus-events-calendar-widgets.php:705
 msgid "Style 3 Modern card with top border + hover shadow"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:606
+#: includes/admin/class-xylus-events-calendar-widgets.php:706
 msgid "Style 4 Date badge + title list"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:607
+#: includes/admin/class-xylus-events-calendar-widgets.php:707
 msgid "Style 5 Horizontal card with thumbnail"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:608
+#: includes/admin/class-xylus-events-calendar-widgets.php:708
 msgid "Style 6 Grid/Masonry cards"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:609
+#: includes/admin/class-xylus-events-calendar-widgets.php:709
 msgid "Style 7 Timeline view"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:610
+#: includes/admin/class-xylus-events-calendar-widgets.php:710
 msgid "Style 8 Modern Bar"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:611
+#: includes/admin/class-xylus-events-calendar-widgets.php:711
 msgid "Style 9 Vertical Timeline"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:612
+#: includes/admin/class-xylus-events-calendar-widgets.php:712
 msgid "Style 10 Image Overlay"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:733
+#: includes/admin/class-xylus-events-calendar-widgets.php:833
 msgid "Select Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:750
+#: includes/admin/class-xylus-events-calendar-widgets.php:850
 msgid "Show Event Image"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:754
+#: includes/admin/class-xylus-events-calendar-widgets.php:854
 msgid "Show Location"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:758
+#: includes/admin/class-xylus-events-calendar-widgets.php:858
 msgid "Show Event Date"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-widgets.php:762
+#: includes/admin/class-xylus-events-calendar-widgets.php:862
 msgid "Show Event Organizer"
 msgstr ""
 
@@ -949,7 +949,7 @@ msgid "Events Limit"
 msgstr ""
 
 #: includes/elementor/class-eec-elementor-widget.php:52
-#: templates/single-eec_events.php:266
+#: templates/single-eec_events.php:272
 #: templates/taxonomy-eec_category.php:25
 msgid "Category"
 msgstr ""
@@ -1354,7 +1354,7 @@ msgid "Search Tag..."
 msgstr ""
 
 #: templates/admin/xylus-events-calendar-template.php:187
-#: templates/single-eec_events.php:386
+#: templates/single-eec_events.php:392
 #: templates/taxonomy-eec_venue.php:29
 msgid "Venue"
 msgstr ""
@@ -1364,7 +1364,7 @@ msgid "Search Venue..."
 msgstr ""
 
 #: templates/admin/xylus-events-calendar-template.php:219
-#: templates/single-eec_events.php:320
+#: templates/single-eec_events.php:326
 #: templates/taxonomy-eec_organizer.php:28
 msgid "Organizer"
 msgstr ""
@@ -1374,7 +1374,7 @@ msgid "Search Organizer..."
 msgstr ""
 
 #: templates/admin/xylus-events-calendar-template.php:251
-#: templates/single-eec_events.php:293
+#: templates/single-eec_events.php:299
 #: templates/taxonomy-eec_collection.php:25
 msgid "Collection"
 msgstr ""
@@ -1544,56 +1544,56 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: templates/single-eec_events.php:151
+#: templates/single-eec_events.php:157
 msgid "About This Event"
 msgstr ""
 
-#: templates/single-eec_events.php:177
+#: templates/single-eec_events.php:183
 msgid "Event Location Map"
 msgstr ""
 
-#: templates/single-eec_events.php:194
-#: templates/single-eec_events.php:357
+#: templates/single-eec_events.php:200
+#: templates/single-eec_events.php:363
 msgid "Tags"
 msgstr ""
 
-#: templates/single-eec_events.php:212
+#: templates/single-eec_events.php:218
 msgid "Event Details"
 msgstr ""
 
-#: templates/single-eec_events.php:223
+#: templates/single-eec_events.php:229
 msgid "Start Date"
 msgstr ""
 
-#: templates/single-eec_events.php:244
+#: templates/single-eec_events.php:250
 msgid "End Date"
 msgstr ""
 
-#: templates/single-eec_events.php:409
+#: templates/single-eec_events.php:415
 msgid "Register Now"
 msgstr ""
 
-#: templates/single-eec_events.php:427
+#: templates/single-eec_events.php:433
 msgid "Add to Calendar"
 msgstr ""
 
-#: templates/single-eec_events.php:486
+#: templates/single-eec_events.php:492
 msgid "Share This Event"
 msgstr ""
 
-#: templates/single-eec_events.php:492
+#: templates/single-eec_events.php:498
 msgid "Share on Facebook"
 msgstr ""
 
-#: templates/single-eec_events.php:495
+#: templates/single-eec_events.php:501
 msgid "Share on X"
 msgstr ""
 
-#: templates/single-eec_events.php:498
+#: templates/single-eec_events.php:504
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: templates/single-eec_events.php:501
+#: templates/single-eec_events.php:507
 msgid "Share via Email"
 msgstr ""
 
