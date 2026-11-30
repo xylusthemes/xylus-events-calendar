@@ -93,16 +93,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             }
             $event_title = get_the_title();
 
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             echo '<li>';
@@ -129,16 +139,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
                 $event_url = get_permalink();
             }
             $event_title = get_the_title();
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             echo '<div class="event-card">';
@@ -171,16 +191,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // meta se event date nikalna
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             echo '<div class="event-card">';
@@ -214,16 +244,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             $day   = $event_date ? gmdate( 'd', $event_date ) : '';
@@ -267,16 +307,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
@@ -327,16 +377,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
@@ -380,16 +440,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
 
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
@@ -423,16 +493,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
 
@@ -474,16 +554,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
             $date_display = $event_date ? gmdate( 'M d', $event_date ) : '';
 
@@ -513,16 +603,26 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             $event_title = get_the_title();
 
             // Event date
-            if( $selected_post_type == 'ajde_events' ){
+            if( isset( $events_query->post->instance_start ) ) {
+                $event_date = strtotime( $events_query->post->instance_start );
+            } elseif( $selected_post_type == 'ajde_events' ){
                 $start_key = 'evcal_srow';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }elseif( $selected_post_type == 'event' ){
                 $start_key = '_event_start';
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }else{
                 $start_key = 'start_ts';
-            }
-            $event_date  = get_post_meta( get_the_ID(), $start_key, true );
-            if ( ! ctype_digit( $event_date ) ) {
-                $event_date = strtotime( $event_date );
+                $event_date  = get_post_meta( get_the_ID(), $start_key, true );
+                if ( ! ctype_digit( $event_date ) ) {
+                    $event_date = strtotime( $event_date );
+                }
             }
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
 
