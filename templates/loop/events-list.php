@@ -86,6 +86,7 @@ if ( $query->have_posts() ) : ?>
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
 								</svg>
 								<?php 
+								$xylusec_hide_time   = is_array( $xylusec_options ) && isset( $xylusec_options['xylusec_hide_time'] ) && $xylusec_options['xylusec_hide_time'] === 'yes';
 								$xylusec_time_format = get_option( 'time_format' );
 								$xylusec_date_format = 'M j, Y';
 								
@@ -96,12 +97,12 @@ if ( $query->have_posts() ) : ?>
 
 								if ( $xylusec_end_ts ) {
 									if ( gmdate( 'Ymd', $xylusec_start_ts ) === gmdate( 'Ymd', $xylusec_end_ts ) ) {
-										echo esc_html( $xylusec_s_date . ', ' . $xylusec_s_time . ' - ' . $xylusec_e_time );
+										echo esc_html( $xylusec_hide_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time . ' - ' . $xylusec_e_time );
 									} else {
-										echo esc_html( date_i18n( 'M j', $xylusec_start_ts ) . ', ' . $xylusec_s_time . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) . ', ' . $xylusec_e_time );
+										echo esc_html( $xylusec_hide_time ? date_i18n( 'M j', $xylusec_start_ts ) . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) : date_i18n( 'M j', $xylusec_start_ts ) . ', ' . $xylusec_s_time . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) . ', ' . $xylusec_e_time );
 									}
 								} else {
-									echo esc_html( $xylusec_s_date . ', ' . $xylusec_s_time );
+									echo esc_html( $xylusec_hide_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time );
 								}
 								?>
 							</span>
