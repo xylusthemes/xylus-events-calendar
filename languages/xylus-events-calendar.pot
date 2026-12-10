@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T05:20:43+00:00\n"
+"POT-Creation-Date: 2026-12-10T05:23:24+00:00\n"
 "Project-Id-Version: Easy Events Calendar : All-in-One Events Calendar with Social Event, Eventbrite, Meetup, Google & iCal Import Support 1.1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xylus-events-calendar\n"
 "X-Domain: xylus-events-calendar\n"
@@ -50,15 +50,15 @@ msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:336
 #: includes/admin/class-xylus-events-calendar-cpt.php:248
-#: includes/admin/class-xylus-events-calendar-widgets.php:683
-#: includes/admin/class-xylus-events-calendar-widgets.php:819
+#: includes/admin/class-xylus-events-calendar-widgets.php:685
+#: includes/admin/class-xylus-events-calendar-widgets.php:821
 #: templates/archive-eec_events.php:69
 msgid "All Categories"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:345
 #: includes/admin/class-xylus-events-calendar-cpt.php:399
-#: includes/admin/class-xylus-events-calendar-widgets.php:838
+#: includes/admin/class-xylus-events-calendar-widgets.php:840
 #: templates/archive-eec_events.php:78
 msgid "All Collections"
 msgstr ""
@@ -135,20 +135,20 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:620
+#: includes/admin/class-xylus-events-calendar-admin.php:622
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:622
-#: includes/admin/class-xylus-events-calendar-admin.php:665
+#: includes/admin/class-xylus-events-calendar-admin.php:624
+#: includes/admin/class-xylus-events-calendar-admin.php:667
 msgid "No changes were made — everything is already up to date."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:658
+#: includes/admin/class-xylus-events-calendar-admin.php:660
 msgid "Widget color settings reset to defaults successfully."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:663
+#: includes/admin/class-xylus-events-calendar-admin.php:665
 msgid "Widget Settings saved successfully."
 msgstr ""
 
@@ -1111,59 +1111,59 @@ msgstr ""
 msgid "Specify the text shown on the individual event details button."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:201
+#: templates/admin/xylus-events-calendar-general.php:219
 msgid "Event Slug"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:202
+#: templates/admin/xylus-events-calendar-general.php:220
 msgid "Slug for the event. Default: eec-event"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:212
+#: templates/admin/xylus-events-calendar-general.php:230
 msgid "Week Starts On"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:213
+#: templates/admin/xylus-events-calendar-general.php:231
 msgid "Choose which day of the week is displayed in the first column of the month view."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:230
+#: templates/admin/xylus-events-calendar-general.php:248
 msgid "Master iCal Feed URL"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:231
+#: templates/admin/xylus-events-calendar-general.php:249
 msgid "Copy this URL to subscribe to all upcoming published events in Google Calendar, Apple Calendar, or Outlook."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:236
+#: templates/admin/xylus-events-calendar-general.php:254
 msgid "Copy"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:245
+#: templates/admin/xylus-events-calendar-general.php:263
 msgid "Appearance Colors"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:246
+#: templates/admin/xylus-events-calendar-general.php:264
 msgid "Customize primary button background, text, and title colors across your events calendar views."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:252
+#: templates/admin/xylus-events-calendar-general.php:270
 msgid "Primary Brand Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:253
+#: templates/admin/xylus-events-calendar-general.php:271
 msgid "Button Background Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:254
+#: templates/admin/xylus-events-calendar-general.php:272
 msgid "Button Text Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:255
+#: templates/admin/xylus-events-calendar-general.php:273
 msgid "Event Title Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:282
+#: templates/admin/xylus-events-calendar-general.php:300
 #: templates/admin/xylus-events-calendar-widget.php:76
 msgid "Save Settings"
 msgstr ""
