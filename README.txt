@@ -4,7 +4,7 @@ Tags: calendar, event calendar, eventbrite, meetup, facebook
 Requires at least: 6.4  
 Tested up to: 7.2 
 Requires PHP: 8.0 
-Stable tag: 1.1.7  
+Stable tag: 1.1.8  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -38,7 +38,15 @@ Create, manage, and display events with ease — whether they are internal event
 === 🗂️ Internal Event Management ===
 * Create and manage events using custom post type (eec_events)
 * Clean and user-friendly admin interface
+* Customizable Event Slug (default: eec-event)
+* Event Location Map on single event details page with latitude/longitude and address support
 * No dependency on third-party tools
+
+=== ⚙️ Flexible Display & Settings ===
+* Hide Time option to display only dates across the calendar, widgets, event lists, and single event page
+* Direct Link option to redirect event links straight to the original source (Eventbrite, Facebook, Meetup, etc.)
+* Hide Calendar Header option for minimal embedded views
+* Customizable button labels, pagination count, week start day, and brand colors
 
 === 🔁 Advanced Recurring Events ===
 * Supports Daily, Weekly, Monthly, and Yearly schedules
@@ -179,6 +187,10 @@ Use the following shortcodes to display events on your website:
 ---
 
 == 📜 Changelog ==
+
+= 1.1.8 =
+* ADDED: "Hide Time" option to hide event time across all views.
+* ADDED: "Event Slug" option to customize event URLs.
 
 = 1.1.7 =
 * FIXED: Recurring event dates in widgets and long text overflow in the event description.
