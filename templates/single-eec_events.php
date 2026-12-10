@@ -51,6 +51,8 @@ while ( have_posts() ) : the_post();
 	$xylusec_end_time_formated   = $xylusec_end_date_str ? date_i18n( 'g:i A', $xylusec_end_date_str ) : '';
 	$xylusec_website             = get_post_meta( $xylusec_event_id, 'eec_event_link', true );
 	$xylusec_real_time           = current_time( 'timestamp' );
+	$xylusec_options             = get_option( XYLUSEC_OPTIONS, array() );
+	$xylusec_hide_time           = is_array( $xylusec_options ) && isset( $xylusec_options['xylusec_hide_time'] ) && $xylusec_options['xylusec_hide_time'] === 'yes';
 
 	/** Taxonomies */
 	$xylusec_tags                = $xylusec_events_calendar->common->xylusec_get_event_tags( $xylusec_event_id );
@@ -111,7 +113,7 @@ while ( have_posts() ) : the_post();
 									echo esc_html( $xylusec_start_date_formated );
 								}
 								?>
-								<?php if ( $xylusec_start_time_formated ) : ?>
+								<?php if ( ! $xylusec_hide_time && $xylusec_start_time_formated ) : ?>
 									<span class="eec-single-time-sep">·</span> <?php echo esc_html( $xylusec_start_time_formated ); ?>
 								<?php endif; ?>
 							</span>
@@ -230,7 +232,7 @@ while ( have_posts() ) : the_post();
 								<div class="event-detail-value">
 									<?php
 									echo esc_html( $xylusec_start_date_formated );
-									if ( $xylusec_start_time_formated ) {
+									if ( ! $xylusec_hide_time && $xylusec_start_time_formated ) {
 										echo ' · ' . esc_html( $xylusec_start_time_formated );
 									}
 									?>
@@ -251,7 +253,7 @@ while ( have_posts() ) : the_post();
 									<div class="event-detail-value">
 										<?php
 										echo esc_html( $xylusec_end_date_formated );
-										if ( $xylusec_end_time_formated ) {
+										if ( ! $xylusec_hide_time && $xylusec_end_time_formated ) {
 											echo ' · ' . esc_html( $xylusec_end_time_formated );
 										}
 										?>

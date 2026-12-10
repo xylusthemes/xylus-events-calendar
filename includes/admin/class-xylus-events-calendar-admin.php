@@ -580,6 +580,7 @@ class Xylus_Events_Calendar_Admin
 			$direct_link = isset($_POST['xylusec_direct_link']) && esc_attr(sanitize_text_field(wp_unslash($_POST['xylusec_direct_link']))) === '1' ? 'yes' : 'no';
 			$event_slug_raw = isset($_POST['xylusec_event_slug']) ? sanitize_title(wp_unslash($_POST['xylusec_event_slug'])) : '';
 			$event_slug = ! empty($event_slug_raw) ? $event_slug_raw : 'eec-event';
+			$hide_time = isset($_POST['xylusec_hide_time']) && esc_attr(sanitize_text_field(wp_unslash($_POST['xylusec_hide_time']))) === '1' ? 'yes' : 'no';
 
 			$xylusec_so_options = [
 				'xylusec_event_source' => esc_attr(sanitize_text_field(wp_unslash($_POST['xylusec_event_source'] ?? ''))),
@@ -588,6 +589,7 @@ class Xylus_Events_Calendar_Admin
 				'xylusec_show_filters' => $show_filters,
 				'xylusec_direct_link' => $direct_link,
 				'xylusec_event_slug' => $event_slug,
+				'xylusec_hide_time' => $hide_time,
 				'xylusec_filter_show_category' => isset($_POST['xylusec_filter_show_category']) ? 'yes' : 'no',
 				'xylusec_filter_show_tag' => isset($_POST['xylusec_filter_show_tag']) ? 'yes' : 'no',
 				'xylusec_filter_show_venue' => isset($_POST['xylusec_filter_show_venue']) ? 'yes' : 'no',

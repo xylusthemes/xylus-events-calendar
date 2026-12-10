@@ -204,6 +204,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 			
 			$events = [];
 			$direct_link = isset($this->xylusec_options['xylusec_direct_link']) && $this->xylusec_options['xylusec_direct_link'] === 'yes';
+			$hide_time   = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+			$date_format = $hide_time ? 'M j, Y' : 'M j, Y g:i a';
 			foreach ( $results as $row ) {
 				$post_id = $row->event_id;
 				$color_index = $post_id % count($color_palette);
@@ -227,7 +229,7 @@ class Xylus_Events_Calendar_Ajax_Handler {
 					'color'         => $color_palette[$color_index],
 					'textColor'     => $text_colors[$color_index],
 					'borderColor'   => 'rgba(0,0,0,0.1)',
-					'formattedDate' => gmdate( 'M j, Y g:i a', strtotime( $row->start_date ) ),
+					'formattedDate' => gmdate( $date_format, strtotime( $row->start_date ) ),
 				];
 			}
 			
@@ -324,6 +326,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 		$text_colors   = [ '#0A4F70','#2E7031','#A94442','#8A6D3B','#5E4B8B','#B85C00','#31708F','#607D3B','#9F3858','#3A5F7F','#B03A5D','#317C80','#338055','#7A6332','#7D6F58','#5B6EBF','#A35B73','#31706B','#7E7654','#5B3B8A' ];
 			
 		$events = [];
+		$hide_time   = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+		$date_format = $hide_time ? 'M j, Y' : 'M j, Y g:i a';
 		$query  = new WP_Query($args);
 		
 		if ($query->have_posts()) {
@@ -336,11 +340,11 @@ class Xylus_Events_Calendar_Ajax_Handler {
 					$getmetae = get_post_meta( $post_id, $end_key, true );
 					$startgm = gmdate('Y-m-d\TH:i:s', strtotime( $getmetas ) );
 					$endgm   = gmdate('Y-m-d\TH:i:s', strtotime( $getmetae ) );
-					$formated_date = gmdate('M j, Y g:i a', strtotime( $getmetas ) );
+					$formated_date = gmdate($date_format, strtotime( $getmetas ) );
 				}else{
 					$startgm = gmdate('Y-m-d\TH:i:s', get_post_meta( $post_id, $start_key, true ) );
 					$endgm   = gmdate('Y-m-d\TH:i:s', get_post_meta( $post_id, $end_key, true ) );
-					$formated_date = gmdate('M j, Y g:i a', get_post_meta( $post_id, $start_key, true ) );
+					$formated_date = gmdate($date_format, get_post_meta( $post_id, $start_key, true ) );
 				}
 
 				$start_timestamp = strtotime( $startgm );
@@ -485,7 +489,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 				}
 
 				$location   = get_post_meta( $event_id, 'venue_name', true );
-				$event_date = gmdate( 'D, d M Y h:i A', $start_ts );
+				$hide_time  = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+				$event_date = gmdate( $hide_time ? 'D, d M Y' : 'D, d M Y h:i A', $start_ts );
 				?>
 				<div class="xylusec-event-card<?php echo esc_attr( $is_last_page ); ?>">
 					<div class="xylusec-event-img">
@@ -587,7 +592,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 				}
 
 				$location   = get_post_meta( $event_id, 'venue_name', true );
-				$event_date = gmdate( 'D, d M Y h:i A', $start_ts );
+				$hide_time  = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+				$event_date = gmdate( $hide_time ? 'D, d M Y' : 'D, d M Y h:i A', $start_ts );
 				
 				$organizer_name = '';
 				if ( $show_organizer ) {
@@ -705,7 +711,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 				}
 
 				$location   = get_post_meta( $event_id, 'venue_name', true );
-				$event_date = gmdate( 'D, d M Y h:i A', $start_ts );
+				$hide_time  = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+				$event_date = gmdate( $hide_time ? 'D, d M Y' : 'D, d M Y h:i A', $start_ts );
 				
 				?>
 				<div class="xylusec-event-card-staggered<?php echo esc_attr( $is_last_page ); ?>">
@@ -786,7 +793,8 @@ class Xylus_Events_Calendar_Ajax_Handler {
 				}
 
 				$location   = get_post_meta( $event_id, 'venue_name', true );
-				$event_date = gmdate( 'D, d M Y h:i A', $start_ts );
+				$hide_time  = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+				$event_date = gmdate( $hide_time ? 'D, d M Y' : 'D, d M Y h:i A', $start_ts );
 				?>
 				<div class="xylusec-slider-slide">
 					<div class="xylusec-slider-event-card">

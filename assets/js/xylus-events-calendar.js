@@ -46,6 +46,7 @@
 		var calendarEl = document.getElementById('xylusec-calendar');
 		const defaultView = xylusec_ajax?.shortcode_atts?.layout || xylusec_ajax?.xylusec_options?.xylusec_default_view || 'month';
 		const weekStart = parseInt(xylusec_ajax?.xylusec_options?.xylusec_week_start ?? 0);
+		const hideTime = xylusec_ajax?.xylusec_options?.xylusec_hide_time === 'yes';
 		const fullCalendarViews = { month: 'dayGridMonth', week: 'timeGridWeek', day: 'timeGridDay', list: 'listMonth', };
 
 		if (calendarEl) {
@@ -53,6 +54,7 @@
 			calendar = new FullCalendar.Calendar(calendarEl, {
 				initialView: fullCalendarViews[defaultView] || 'dayGridMonth',
 				firstDay: weekStart,
+				displayEventTime: !hideTime,
 				eventDisplay: 'auto',
 				headerToolbar: {
 					left: 'prev,next today',
@@ -780,6 +782,7 @@
 			var miniCalendar = new FullCalendar.Calendar(miniCalendarEl, {
 				initialView: 'dayGridMonth',
 				firstDay: weekStart,
+				displayEventTime: !hideTime,
 				eventDisplay: 'auto',
 				headerToolbar: {
 					left: 'prev',
