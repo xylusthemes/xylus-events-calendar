@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T05:20:43+00:00\n"
 "Project-Id-Version: Easy Events Calendar : All-in-One Events Calendar with Social Event, Eventbrite, Meetup, Google & iCal Import Support 1.1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xylus-events-calendar\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T07:22:14+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: xylus-events-calendar\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: xylus-events-calendar.php
+#: xylus-events-calendar.php:3
 msgid "Easy Events Calendar : All-in-One Events Calendar with Social Event, Eventbrite, Meetup, Google & iCal Import Support"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: xylus-events-calendar.php
+#: xylus-events-calendar.php:4
 msgid "https://xylusthemes.com/plugins/xylus-events-calendar/"
 msgstr ""
 
 #. Description of the plugin
-#: xylus-events-calendar.php
+#: xylus-events-calendar.php:5
 msgid "Display events from multiple sources in a unified calendar view. Easy Events Calendar supports events imported from Meetup, Eventbrite, Facebook, and WP Event Aggregator. Includes multiple calendar views, filtering, and responsive layouts."
 msgstr ""
 
 #. Author of the plugin
-#: xylus-events-calendar.php
+#: xylus-events-calendar.php:7
 msgid "Xylus Themes"
 msgstr ""
 
 #. Author URI of the plugin
-#: xylus-events-calendar.php
+#: xylus-events-calendar.php:8
 msgid "https://xylusthemes.com"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgid "Search events..."
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:336
-#: includes/admin/class-xylus-events-calendar-cpt.php:247
+#: includes/admin/class-xylus-events-calendar-cpt.php:248
 #: includes/admin/class-xylus-events-calendar-widgets.php:683
 #: includes/admin/class-xylus-events-calendar-widgets.php:819
 #: templates/archive-eec_events.php:69
@@ -57,20 +57,20 @@ msgid "All Categories"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:345
-#: includes/admin/class-xylus-events-calendar-cpt.php:398
+#: includes/admin/class-xylus-events-calendar-cpt.php:399
 #: includes/admin/class-xylus-events-calendar-widgets.php:838
 #: templates/archive-eec_events.php:78
 msgid "All Collections"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:354
-#: includes/admin/class-xylus-events-calendar-cpt.php:326
+#: includes/admin/class-xylus-events-calendar-cpt.php:327
 #: templates/archive-eec_events.php:87
 msgid "All Venues"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-admin.php:363
-#: includes/admin/class-xylus-events-calendar-cpt.php:361
+#: includes/admin/class-xylus-events-calendar-cpt.php:362
 #: templates/archive-eec_events.php:96
 msgid "All Organizers"
 msgstr ""
@@ -135,20 +135,20 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:610
+#: includes/admin/class-xylus-events-calendar-admin.php:620
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:612
-#: includes/admin/class-xylus-events-calendar-admin.php:655
+#: includes/admin/class-xylus-events-calendar-admin.php:622
+#: includes/admin/class-xylus-events-calendar-admin.php:665
 msgid "No changes were made — everything is already up to date."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:648
+#: includes/admin/class-xylus-events-calendar-admin.php:658
 msgid "Widget color settings reset to defaults successfully."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-admin.php:653
+#: includes/admin/class-xylus-events-calendar-admin.php:663
 msgid "Widget Settings saved successfully."
 msgstr ""
 
@@ -218,538 +218,538 @@ msgstr ""
 msgid "Past Events"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:172
+#: includes/admin/class-xylus-events-calendar-cpt.php:173
 msgctxt "Post Type General Name"
 msgid "Easy Events Calendar Events"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:173
+#: includes/admin/class-xylus-events-calendar-cpt.php:174
 msgctxt "Post Type Singular Name"
 msgid "Easy Events Calendar Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:174
-#: includes/admin/class-xylus-events-calendar-cpt.php:178
+#: includes/admin/class-xylus-events-calendar-cpt.php:175
+#: includes/admin/class-xylus-events-calendar-cpt.php:179
 msgid "Easy Events Calendar Events"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:175
-#: includes/admin/class-xylus-events-calendar-cpt.php:206
+#: includes/admin/class-xylus-events-calendar-cpt.php:176
+#: includes/admin/class-xylus-events-calendar-cpt.php:207
 msgid "Easy Events Calendar Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:176
+#: includes/admin/class-xylus-events-calendar-cpt.php:177
 msgid "Event Archives"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:177
+#: includes/admin/class-xylus-events-calendar-cpt.php:178
 msgid "Parent Event:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:179
+#: includes/admin/class-xylus-events-calendar-cpt.php:180
 msgid "Add New Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:180
+#: includes/admin/class-xylus-events-calendar-cpt.php:181
 msgid "Add New"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:181
+#: includes/admin/class-xylus-events-calendar-cpt.php:182
 msgid "New Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:182
+#: includes/admin/class-xylus-events-calendar-cpt.php:183
 msgid "Edit Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:183
+#: includes/admin/class-xylus-events-calendar-cpt.php:184
 msgid "Update Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:184
+#: includes/admin/class-xylus-events-calendar-cpt.php:185
 msgid "View Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:185
+#: includes/admin/class-xylus-events-calendar-cpt.php:186
 msgid "Search Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:186
+#: includes/admin/class-xylus-events-calendar-cpt.php:187
 msgid "Not found"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:187
+#: includes/admin/class-xylus-events-calendar-cpt.php:188
 msgid "Not found in Trash"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:188
+#: includes/admin/class-xylus-events-calendar-cpt.php:189
 msgid "Featured Image"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:189
+#: includes/admin/class-xylus-events-calendar-cpt.php:190
 msgid "Set featured image"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:190
+#: includes/admin/class-xylus-events-calendar-cpt.php:191
 msgid "Remove featured image"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:191
+#: includes/admin/class-xylus-events-calendar-cpt.php:192
 msgid "Use as featured image"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:192
+#: includes/admin/class-xylus-events-calendar-cpt.php:193
 msgid "Insert into Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:193
+#: includes/admin/class-xylus-events-calendar-cpt.php:194
 msgid "Uploaded to this Event"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:194
+#: includes/admin/class-xylus-events-calendar-cpt.php:195
 msgid "Event Items list"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:195
+#: includes/admin/class-xylus-events-calendar-cpt.php:196
 msgid "Event Items list navigation"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:196
+#: includes/admin/class-xylus-events-calendar-cpt.php:197
 msgid "Filter Event items list"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:207
+#: includes/admin/class-xylus-events-calendar-cpt.php:208
 msgid "Post type for Events"
-msgstr ""
-
-#: includes/admin/class-xylus-events-calendar-cpt.php:241
-#: includes/admin/class-xylus-events-calendar-cpt.php:243
-msgid "Event Categories"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-cpt.php:242
 #: includes/admin/class-xylus-events-calendar-cpt.php:244
+msgid "Event Categories"
+msgstr ""
+
+#: includes/admin/class-xylus-events-calendar-cpt.php:243
+#: includes/admin/class-xylus-events-calendar-cpt.php:245
 #: templates/admin/xylus-events-calendar-template.php:124
 msgid "Event Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:245
+#: includes/admin/class-xylus-events-calendar-cpt.php:246
 msgid "Search Categories"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:246
+#: includes/admin/class-xylus-events-calendar-cpt.php:247
 msgid "Popular Categories"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:248
+#: includes/admin/class-xylus-events-calendar-cpt.php:249
 msgid "Edit Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:249
+#: includes/admin/class-xylus-events-calendar-cpt.php:250
 msgid "View Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:250
+#: includes/admin/class-xylus-events-calendar-cpt.php:251
 msgid "Update Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:251
+#: includes/admin/class-xylus-events-calendar-cpt.php:252
 msgid "Add New Category"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:252
+#: includes/admin/class-xylus-events-calendar-cpt.php:253
 msgid "New Category Name"
-msgstr ""
-
-#: includes/admin/class-xylus-events-calendar-cpt.php:281
-#: includes/admin/class-xylus-events-calendar-cpt.php:283
-msgid "Event Tags"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-cpt.php:282
 #: includes/admin/class-xylus-events-calendar-cpt.php:284
+msgid "Event Tags"
+msgstr ""
+
+#: includes/admin/class-xylus-events-calendar-cpt.php:283
+#: includes/admin/class-xylus-events-calendar-cpt.php:285
 msgid "Event Tag"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:285
+#: includes/admin/class-xylus-events-calendar-cpt.php:286
 msgid "Search Tags"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:286
+#: includes/admin/class-xylus-events-calendar-cpt.php:287
 msgid "Popular Tags"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:287
+#: includes/admin/class-xylus-events-calendar-cpt.php:288
 msgid "All Tags"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:288
+#: includes/admin/class-xylus-events-calendar-cpt.php:289
 msgid "Edit Tag"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:289
+#: includes/admin/class-xylus-events-calendar-cpt.php:290
 msgid "View Tag"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:290
+#: includes/admin/class-xylus-events-calendar-cpt.php:291
 msgid "Update Tag"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:291
+#: includes/admin/class-xylus-events-calendar-cpt.php:292
 msgid "Add New Tag"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:292
+#: includes/admin/class-xylus-events-calendar-cpt.php:293
 msgid "New Tag Name"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:293
+#: includes/admin/class-xylus-events-calendar-cpt.php:294
 msgid "Separate tags with commas"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:294
+#: includes/admin/class-xylus-events-calendar-cpt.php:295
 msgid "Add or remove tags"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:295
+#: includes/admin/class-xylus-events-calendar-cpt.php:296
 msgid "Choose from the most used tags"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:296
+#: includes/admin/class-xylus-events-calendar-cpt.php:297
 msgid "No tags found"
-msgstr ""
-
-#: includes/admin/class-xylus-events-calendar-cpt.php:321
-#: includes/admin/class-xylus-events-calendar-cpt.php:323
-msgid "Event Venues"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-cpt.php:322
 #: includes/admin/class-xylus-events-calendar-cpt.php:324
+msgid "Event Venues"
+msgstr ""
+
+#: includes/admin/class-xylus-events-calendar-cpt.php:323
+#: includes/admin/class-xylus-events-calendar-cpt.php:325
 msgid "Event Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:325
+#: includes/admin/class-xylus-events-calendar-cpt.php:326
 msgid "Search Event Venues"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:327
+#: includes/admin/class-xylus-events-calendar-cpt.php:328
 msgid "Parent Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:328
+#: includes/admin/class-xylus-events-calendar-cpt.php:329
 msgid "Parent Venue:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:329
+#: includes/admin/class-xylus-events-calendar-cpt.php:330
 msgid "Edit Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:330
+#: includes/admin/class-xylus-events-calendar-cpt.php:331
 msgid "View Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:331
+#: includes/admin/class-xylus-events-calendar-cpt.php:332
 msgid "Update Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:332
+#: includes/admin/class-xylus-events-calendar-cpt.php:333
 msgid "Add New Venue"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:333
+#: includes/admin/class-xylus-events-calendar-cpt.php:334
 msgid "New Venue Name"
-msgstr ""
-
-#: includes/admin/class-xylus-events-calendar-cpt.php:356
-#: includes/admin/class-xylus-events-calendar-cpt.php:358
-msgid "Event Organizers"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-cpt.php:357
 #: includes/admin/class-xylus-events-calendar-cpt.php:359
+msgid "Event Organizers"
+msgstr ""
+
+#: includes/admin/class-xylus-events-calendar-cpt.php:358
+#: includes/admin/class-xylus-events-calendar-cpt.php:360
 msgid "Event Organizer"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:360
+#: includes/admin/class-xylus-events-calendar-cpt.php:361
 msgid "Search Event Organizers"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:362
+#: includes/admin/class-xylus-events-calendar-cpt.php:363
 msgid "Edit Organizer"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:363
+#: includes/admin/class-xylus-events-calendar-cpt.php:364
 msgid "View Organizer"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:364
+#: includes/admin/class-xylus-events-calendar-cpt.php:365
 msgid "Update Organizer"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:365
+#: includes/admin/class-xylus-events-calendar-cpt.php:366
 msgid "Add New Organizer"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:366
+#: includes/admin/class-xylus-events-calendar-cpt.php:367
 msgid "New Organizer Name"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:367
+#: includes/admin/class-xylus-events-calendar-cpt.php:368
 msgid "Separate organizers with commas"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:368
+#: includes/admin/class-xylus-events-calendar-cpt.php:369
 msgid "Add or remove organizers"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:369
+#: includes/admin/class-xylus-events-calendar-cpt.php:370
 msgid "Choose from the most used organizers"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:370
+#: includes/admin/class-xylus-events-calendar-cpt.php:371
 msgid "No organizers found"
-msgstr ""
-
-#: includes/admin/class-xylus-events-calendar-cpt.php:393
-#: includes/admin/class-xylus-events-calendar-cpt.php:395
-msgid "Event Collections"
 msgstr ""
 
 #: includes/admin/class-xylus-events-calendar-cpt.php:394
 #: includes/admin/class-xylus-events-calendar-cpt.php:396
+msgid "Event Collections"
+msgstr ""
+
+#: includes/admin/class-xylus-events-calendar-cpt.php:395
+#: includes/admin/class-xylus-events-calendar-cpt.php:397
 msgid "Event Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:397
+#: includes/admin/class-xylus-events-calendar-cpt.php:398
 msgid "Search Event Collections"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:399
+#: includes/admin/class-xylus-events-calendar-cpt.php:400
 msgid "Parent Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:400
+#: includes/admin/class-xylus-events-calendar-cpt.php:401
 msgid "Parent Collection:"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:401
+#: includes/admin/class-xylus-events-calendar-cpt.php:402
 msgid "Edit Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:402
+#: includes/admin/class-xylus-events-calendar-cpt.php:403
 msgid "View Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:403
+#: includes/admin/class-xylus-events-calendar-cpt.php:404
 msgid "Update Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:404
+#: includes/admin/class-xylus-events-calendar-cpt.php:405
 msgid "Add New Collection"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:405
+#: includes/admin/class-xylus-events-calendar-cpt.php:406
 msgid "New Collection Name"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:418
+#: includes/admin/class-xylus-events-calendar-cpt.php:419
 msgid "Events Details"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:463
+#: includes/admin/class-xylus-events-calendar-cpt.php:464
 msgid "Source Link"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:468
+#: includes/admin/class-xylus-events-calendar-cpt.php:469
 msgid "Time & Date"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:471
-#: includes/admin/class-xylus-events-calendar-cpt.php:585
+#: includes/admin/class-xylus-events-calendar-cpt.php:472
+#: includes/admin/class-xylus-events-calendar-cpt.php:586
 msgid "Start Date & Time"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:483
-#: includes/admin/class-xylus-events-calendar-cpt.php:586
+#: includes/admin/class-xylus-events-calendar-cpt.php:484
+#: includes/admin/class-xylus-events-calendar-cpt.php:587
 msgid "End Date & Time"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:496
+#: includes/admin/class-xylus-events-calendar-cpt.php:497
 msgid "Recurrence"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:500
+#: includes/admin/class-xylus-events-calendar-cpt.php:501
 msgid "Repeat Frequency"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:503
+#: includes/admin/class-xylus-events-calendar-cpt.php:504
 msgid "None (One-time event)"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:504
+#: includes/admin/class-xylus-events-calendar-cpt.php:505
 msgid "Daily"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:505
+#: includes/admin/class-xylus-events-calendar-cpt.php:506
 msgid "Weekly"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:506
+#: includes/admin/class-xylus-events-calendar-cpt.php:507
 msgid "Monthly"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:507
+#: includes/admin/class-xylus-events-calendar-cpt.php:508
 msgid "Yearly"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:508
+#: includes/admin/class-xylus-events-calendar-cpt.php:509
 msgid "Custom (Eventbrite Series)"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:515
+#: includes/admin/class-xylus-events-calendar-cpt.php:516
 msgid "Repeat Every"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:523
+#: includes/admin/class-xylus-events-calendar-cpt.php:524
 msgid "Repeat On"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:527
-#: includes/admin/class-xylus-events-calendar-cpt.php:533
+#: includes/admin/class-xylus-events-calendar-cpt.php:528
+#: includes/admin/class-xylus-events-calendar-cpt.php:534
 msgid "S"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:528
+#: includes/admin/class-xylus-events-calendar-cpt.php:529
 msgid "M"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:529
-#: includes/admin/class-xylus-events-calendar-cpt.php:531
+#: includes/admin/class-xylus-events-calendar-cpt.php:530
+#: includes/admin/class-xylus-events-calendar-cpt.php:532
 msgid "T"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:530
+#: includes/admin/class-xylus-events-calendar-cpt.php:531
 msgid "W"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:532
+#: includes/admin/class-xylus-events-calendar-cpt.php:533
 msgid "F"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:536
+#: includes/admin/class-xylus-events-calendar-cpt.php:537
 #: templates/admin/xylus-events-calendar-template.php:307
 #: templates/admin/xylus-events-calendar-template.php:308
 msgid "Sunday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:537
+#: includes/admin/class-xylus-events-calendar-cpt.php:538
 #: templates/admin/xylus-events-calendar-template.php:289
 #: templates/admin/xylus-events-calendar-template.php:290
 msgid "Monday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:538
+#: includes/admin/class-xylus-events-calendar-cpt.php:539
 #: templates/admin/xylus-events-calendar-template.php:292
 #: templates/admin/xylus-events-calendar-template.php:293
 msgid "Tuesday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:539
+#: includes/admin/class-xylus-events-calendar-cpt.php:540
 #: templates/admin/xylus-events-calendar-template.php:295
 #: templates/admin/xylus-events-calendar-template.php:296
 msgid "Wednesday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:540
+#: includes/admin/class-xylus-events-calendar-cpt.php:541
 #: templates/admin/xylus-events-calendar-template.php:298
 #: templates/admin/xylus-events-calendar-template.php:299
 msgid "Thursday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:541
+#: includes/admin/class-xylus-events-calendar-cpt.php:542
 #: templates/admin/xylus-events-calendar-template.php:301
 #: templates/admin/xylus-events-calendar-template.php:302
 msgid "Friday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:542
+#: includes/admin/class-xylus-events-calendar-cpt.php:543
 #: templates/admin/xylus-events-calendar-template.php:304
 #: templates/admin/xylus-events-calendar-template.php:305
 msgid "Saturday"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:554
+#: includes/admin/class-xylus-events-calendar-cpt.php:555
 msgid "End Condition"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:558
+#: includes/admin/class-xylus-events-calendar-cpt.php:559
 msgid "Never ends"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:562
+#: includes/admin/class-xylus-events-calendar-cpt.php:563
 msgid "Ends on"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:569
+#: includes/admin/class-xylus-events-calendar-cpt.php:570
 msgid "Ends after"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:572
+#: includes/admin/class-xylus-events-calendar-cpt.php:573
 msgid "occurrences"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:580
+#: includes/admin/class-xylus-events-calendar-cpt.php:581
 msgid "Custom Occurrences"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:581
+#: includes/admin/class-xylus-events-calendar-cpt.php:582
 msgid "These are the individual dates for this series. You can edit or remove specific occurrences below."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:587
+#: includes/admin/class-xylus-events-calendar-cpt.php:588
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:614
-#: includes/admin/class-xylus-events-calendar-cpt.php:916
+#: includes/admin/class-xylus-events-calendar-cpt.php:615
+#: includes/admin/class-xylus-events-calendar-cpt.php:917
 msgid "Remove this occurrence"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:615
-#: includes/admin/class-xylus-events-calendar-cpt.php:637
-#: includes/admin/class-xylus-events-calendar-cpt.php:917
+#: includes/admin/class-xylus-events-calendar-cpt.php:616
+#: includes/admin/class-xylus-events-calendar-cpt.php:638
+#: includes/admin/class-xylus-events-calendar-cpt.php:918
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:634
+#: includes/admin/class-xylus-events-calendar-cpt.php:635
 msgid "Save"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:636
+#: includes/admin/class-xylus-events-calendar-cpt.php:637
 #: templates/admin/xylus-events-calendar-widget.php:89
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:647
+#: includes/admin/class-xylus-events-calendar-cpt.php:648
 msgid "Add New Occurrence"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:660
+#: includes/admin/class-xylus-events-calendar-cpt.php:661
 msgid "Event Source Link"
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:887
-#: includes/admin/class-xylus-events-calendar-cpt.php:936
-#: includes/admin/class-xylus-events-calendar-cpt.php:962
+#: includes/admin/class-xylus-events-calendar-cpt.php:888
+#: includes/admin/class-xylus-events-calendar-cpt.php:937
+#: includes/admin/class-xylus-events-calendar-cpt.php:963
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:952
+#: includes/admin/class-xylus-events-calendar-cpt.php:953
 msgid "Failed to delete occurrence."
 msgstr ""
 
-#: includes/admin/class-xylus-events-calendar-cpt.php:994
+#: includes/admin/class-xylus-events-calendar-cpt.php:995
 msgid "Failed to add occurrence."
 msgstr ""
 
@@ -1100,50 +1100,58 @@ msgid "Specify the text shown on the individual event details button."
 msgstr ""
 
 #: templates/admin/xylus-events-calendar-general.php:201
-msgid "Week Starts On"
+msgid "Event Slug"
 msgstr ""
 
 #: templates/admin/xylus-events-calendar-general.php:202
+msgid "Slug for the event. Default: eec-event"
+msgstr ""
+
+#: templates/admin/xylus-events-calendar-general.php:212
+msgid "Week Starts On"
+msgstr ""
+
+#: templates/admin/xylus-events-calendar-general.php:213
 msgid "Choose which day of the week is displayed in the first column of the month view."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:219
+#: templates/admin/xylus-events-calendar-general.php:230
 msgid "Master iCal Feed URL"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:220
+#: templates/admin/xylus-events-calendar-general.php:231
 msgid "Copy this URL to subscribe to all upcoming published events in Google Calendar, Apple Calendar, or Outlook."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:225
+#: templates/admin/xylus-events-calendar-general.php:236
 msgid "Copy"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:234
+#: templates/admin/xylus-events-calendar-general.php:245
 msgid "Appearance Colors"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:235
+#: templates/admin/xylus-events-calendar-general.php:246
 msgid "Customize primary button background, text, and title colors across your events calendar views."
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:241
+#: templates/admin/xylus-events-calendar-general.php:252
 msgid "Primary Brand Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:242
+#: templates/admin/xylus-events-calendar-general.php:253
 msgid "Button Background Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:243
+#: templates/admin/xylus-events-calendar-general.php:254
 msgid "Button Text Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:244
+#: templates/admin/xylus-events-calendar-general.php:255
 msgid "Event Title Color"
 msgstr ""
 
-#: templates/admin/xylus-events-calendar-general.php:271
+#: templates/admin/xylus-events-calendar-general.php:282
 #: templates/admin/xylus-events-calendar-widget.php:76
 msgid "Save Settings"
 msgstr ""
