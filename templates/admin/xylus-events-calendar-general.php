@@ -213,6 +213,17 @@ $xylusec_options     = get_option( XYLUSEC_OPTIONS, true );
                         </div>
                     </div>
 
+                    <!-- Event Slug -->
+                    <div class="xylusec-setting-row">
+                        <div class="xylusec-inner-section-1">
+                            <label for="xylusec_event_slug"><?php esc_attr_e( 'Event Slug', 'xylus-events-calendar' ); ?></label>
+                            <span class="row-desc"><?php esc_attr_e( 'Slug for the event. Default: eec-event', 'xylus-events-calendar' ); ?></span>
+                        </div>
+                        <div class="xylusec-inner-section-2">
+                            <input type="text" id="xylusec_event_slug" name="xylusec_event_slug" value="<?php echo esc_attr( ! empty( $xylusec_options['xylusec_event_slug'] ) ? $xylusec_options['xylusec_event_slug'] : 'eec-event' ); ?>">
+                        </div>
+                    </div>
+
                     <!-- Week Start From -->
                     <div class="xylusec-setting-row">
                         <div class="xylusec-inner-section-1">

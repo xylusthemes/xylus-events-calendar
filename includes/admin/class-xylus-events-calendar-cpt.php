@@ -43,7 +43,8 @@ class Xylus_Events_Calendar_CPT {
 	 */
 	public function __construct() {
 
-		$this->event_slug      = 'eec-event';
+		$xylusec_options       = get_option( XYLUSEC_OPTIONS, array() );
+		$this->event_slug      = ! empty( $xylusec_options['xylusec_event_slug'] ) ? $xylusec_options['xylusec_event_slug'] : 'eec-event';
 		$this->event_posttype  = 'eec_events';
 		$this->event_category  = 'eec_category';
 		$this->event_tag       = 'eec_tag';
