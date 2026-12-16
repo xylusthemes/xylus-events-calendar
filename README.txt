@@ -4,7 +4,7 @@ Tags: calendar, event calendar, eventbrite, meetup, facebook
 Requires at least: 6.4  
 Tested up to: 7.2 
 Requires PHP: 8.0 
-Stable tag: 1.1.8  
+Stable tag: 1.1.9
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -187,6 +187,9 @@ Use the following shortcodes to display events on your website:
 ---
 
 == 📜 Changelog ==
+
+= 1.1.9 =
+* FIXED: Mini Calendar not loading due to `hideTime` JavaScript ReferenceError.
 
 = 1.1.8 =
 * ADDED: "Hide Time" option to hide event time across all views.
