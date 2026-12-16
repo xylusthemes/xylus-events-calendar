@@ -779,6 +779,7 @@
 		const miniCalendarEl = document.getElementById('xylusec-mini-calendar-widget');
 		if (miniCalendarEl) {
 			const weekStart = parseInt(xylusec_ajax?.xylusec_options?.xylusec_week_start ?? 0);
+			const hideTime = xylusec_ajax?.xylusec_options?.xylusec_hide_time === 'yes';
 			var miniCalendar = new FullCalendar.Calendar(miniCalendarEl, {
 				initialView: 'dayGridMonth',
 				firstDay: weekStart,
