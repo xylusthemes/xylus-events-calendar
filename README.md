@@ -87,6 +87,9 @@ Use `[easy_events_calendar]` for the calendar, `[eec_events_discovery]` for AJAX
 
 ## 🗒️ Changelog
 
+### 1.1.9
+- Fixed Mini Calendar not loading due to `hideTime` JavaScript ReferenceError.
+
 ### 1.1.8
 - Added "Hide Time" option to hide event time across all views.
 - Added "Event Slug" option to customize event URLs.
