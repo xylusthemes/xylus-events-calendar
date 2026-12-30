@@ -31,7 +31,6 @@ while ( have_posts() ) : the_post();
 
 	/** Core */
 	$xylusec_title               = get_the_title( $xylusec_event_id );
-	$xylusec_content             = get_post_field( 'post_content', $xylusec_event_id );
 	$xylusec_thumbnail           = get_the_post_thumbnail_url( $xylusec_event_id, 'large' );
 
 	/** Meta */
@@ -45,14 +44,16 @@ while ( have_posts() ) : the_post();
 		$xylusec_end_date_str   = get_post_meta( $xylusec_event_id, 'end_ts', true );
 	}
 
+	$xylusec_time_format         = $xylusec_events_calendar->common->xylusec_get_time_format();
 	$xylusec_start_date_formated = $xylusec_start_date_str ? date_i18n( 'F j, Y', $xylusec_start_date_str ) : '';
 	$xylusec_end_date_formated   = $xylusec_end_date_str ? date_i18n( 'F j, Y', $xylusec_end_date_str ) : '';
-	$xylusec_start_time_formated = $xylusec_start_date_str ? date_i18n( 'g:i A', $xylusec_start_date_str ) : '';
-	$xylusec_end_time_formated   = $xylusec_end_date_str ? date_i18n( 'g:i A', $xylusec_end_date_str ) : '';
+	$xylusec_start_time_formated = $xylusec_start_date_str ? date_i18n( $xylusec_time_format, $xylusec_start_date_str ) : '';
+	$xylusec_end_time_formated   = $xylusec_end_date_str ? date_i18n( $xylusec_time_format, $xylusec_end_date_str ) : '';
 	$xylusec_website             = get_post_meta( $xylusec_event_id, 'eec_event_link', true );
 	$xylusec_real_time           = current_time( 'timestamp' );
 	$xylusec_options             = get_option( XYLUSEC_OPTIONS, array() );
 	$xylusec_hide_time           = is_array( $xylusec_options ) && isset( $xylusec_options['xylusec_hide_time'] ) && $xylusec_options['xylusec_hide_time'] === 'yes';
+	$xylusec_is_all_day          = get_post_meta( $xylusec_event_id, 'event_all_day', true ) === 'yes';
 
 	/** Taxonomies */
 	$xylusec_tags                = $xylusec_events_calendar->common->xylusec_get_event_tags( $xylusec_event_id );
@@ -113,8 +114,8 @@ while ( have_posts() ) : the_post();
 									echo esc_html( $xylusec_start_date_formated );
 								}
 								?>
-								<?php if ( ! $xylusec_hide_time && $xylusec_start_time_formated ) : ?>
-									<span class="eec-single-time-sep">·</span> <?php echo esc_html( $xylusec_start_time_formated ); ?>
+								<?php if ( ! $xylusec_hide_time && ( $xylusec_is_all_day || $xylusec_start_time_formated ) ) : ?>
+									<span class="eec-single-time-sep">·</span> <?php echo esc_html( $xylusec_is_all_day ? __( 'All Day', 'xylus-events-calendar' ) : $xylusec_start_time_formated ); ?>
 								<?php endif; ?>
 							</span>
 						<?php endif; ?>
@@ -158,7 +159,7 @@ while ( have_posts() ) : the_post();
 					<div class="eec-single-content">
 						<h2 class="event-section-title"><?php esc_html_e( 'About This Event', 'xylus-events-calendar' ); ?></h2>
 						<div class="eec-single-description">
-							<?php echo wp_kses_post( $xylusec_content ); ?>
+							<?php the_content(); ?>
 						</div>
 
 						<?php 
@@ -232,8 +233,8 @@ while ( have_posts() ) : the_post();
 								<div class="event-detail-value">
 									<?php
 									echo esc_html( $xylusec_start_date_formated );
-									if ( ! $xylusec_hide_time && $xylusec_start_time_formated ) {
-										echo ' · ' . esc_html( $xylusec_start_time_formated );
+									if ( ! $xylusec_hide_time && ( $xylusec_is_all_day || $xylusec_start_time_formated ) ) {
+										echo ' · ' . esc_html( $xylusec_is_all_day ? __( 'All Day', 'xylus-events-calendar' ) : $xylusec_start_time_formated );
 									}
 									?>
 								</div>
@@ -253,8 +254,8 @@ while ( have_posts() ) : the_post();
 									<div class="event-detail-value">
 										<?php
 										echo esc_html( $xylusec_end_date_formated );
-										if ( ! $xylusec_hide_time && $xylusec_end_time_formated ) {
-											echo ' · ' . esc_html( $xylusec_end_time_formated );
+										if ( ! $xylusec_hide_time && ( $xylusec_is_all_day || $xylusec_end_time_formated ) ) {
+											echo ' · ' . esc_html( $xylusec_is_all_day ? __( 'All Day', 'xylus-events-calendar' ) : $xylusec_end_time_formated );
 										}
 										?>
 									</div>

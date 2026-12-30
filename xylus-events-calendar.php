@@ -274,14 +274,33 @@ if ( ! class_exists( 'Xylus_Events_Calendar' ) ) :
 			
 			wp_enqueue_script( 'moment' );
 			wp_enqueue_script( 'masonry' );
-			wp_enqueue_script( 'fullcalendar-js', plugins_url( 'assets/js/xylus-events-calendar-fullcalendar.global.min.js', __FILE__ ), array( 'jquery', 'moment' ), '6.1.17', true );
-			wp_register_script( 'xylus-events-calendar',  $js_dir . 'xylus-events-calendar.js',  array( 'jquery', 'jquery-ui-core', 'fullcalendar-js' ),  XYLUSEC_VERSION,  true  );
+			wp_enqueue_script( 'xylusec-fullcalendar-js', plugins_url( 'assets/js/xylus-events-calendar-fullcalendar.global.min.js', __FILE__ ), array( 'jquery', 'moment' ), '6.1.17', true );
+			wp_add_inline_script( 'xylusec-fullcalendar-js', 'window._xylusecPrevFC = window.FullCalendar;', 'before' );
+			wp_add_inline_script( 'xylusec-fullcalendar-js', 'window.XylusecFullCalendar = window.FullCalendar; if ( window._xylusecPrevFC ) { window.FullCalendar = window._xylusecPrevFC; delete window._xylusecPrevFC; }', 'after' );
+			wp_register_script( 'xylus-events-calendar',  $js_dir . 'xylus-events-calendar.js',  array( 'jquery', 'jquery-ui-core', 'xylusec-fullcalendar-js' ),  XYLUSEC_VERSION,  true  );
 			wp_enqueue_script( 'xylus-events-calendar' );
 
 			wp_localize_script( 'xylus-events-calendar', 'xylusec_ajax', array(
-				'ajaxurl'      => admin_url( 'admin-ajax.php' ),
-				'nonce'        => wp_create_nonce( 'xylusec_nonce' ),
-				'xylusec_options' => get_option( XYLUSEC_OPTIONS, [] )
+				'ajaxurl'         => admin_url( 'admin-ajax.php' ),
+				'nonce'           => wp_create_nonce( 'xylusec_nonce' ),
+				'xylusec_options' => get_option( XYLUSEC_OPTIONS, [] ),
+				'is_24h'          => $this->common->xylusec_is_24h_format(),
+				'locale'          => substr( get_locale(), 0, 2 ),
+				'i18n'            => array(
+					'today'           => __( 'Today', 'xylus-events-calendar' ),
+					'month'           => __( 'Month', 'xylus-events-calendar' ),
+					'week'            => __( 'Week', 'xylus-events-calendar' ),
+					'day'             => __( 'Day', 'xylus-events-calendar' ),
+					'list'            => __( 'List', 'xylus-events-calendar' ),
+					'prev'            => __( 'Previous', 'xylus-events-calendar' ),
+					'next'            => __( 'Next', 'xylus-events-calendar' ),
+					'no_events'       => __( 'No events to display', 'xylus-events-calendar' ),
+					'loading_month'   => __( 'Loading events for this month...', 'xylus-events-calendar' ),
+					'loading_date'    => __( 'Loading events for %s...', 'xylus-events-calendar' ),
+					'no_events_month' => __( 'No events available for this month.', 'xylus-events-calendar' ),
+					'no_events_date'  => __( 'No events available on this date.', 'xylus-events-calendar' ),
+					'error_loading'   => __( 'Error loading events. Please try again.', 'xylus-events-calendar' ),
+				),
 			) );
 		}
 

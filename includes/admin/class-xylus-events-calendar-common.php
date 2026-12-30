@@ -1095,4 +1095,23 @@ class Xylus_Events_Calendar_Common {
 
         return esc_url( $link );
     }
+
+    /**
+     * Get the plugin's configured time format (12h or 24h).
+     *
+     * @return string Time format string.
+     */
+    public function xylusec_get_time_format() {
+        return $this->xylusec_is_24h_format() ? 'H:i' : 'g:i A';
+    }
+
+    /**
+     * Check whether plugin settings use a 24-hour time format.
+     *
+     * @return bool True for 24-hour format, false for 12-hour format.
+     */
+    public function xylusec_is_24h_format() {
+        $options = get_option( XYLUSEC_OPTIONS, array() );
+        return ( is_array( $options ) && isset( $options['xylusec_time_format'] ) && $options['xylusec_time_format'] === '24hours' );
+    }
 }

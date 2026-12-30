@@ -47,12 +47,16 @@
 		const defaultView = xylusec_ajax?.shortcode_atts?.layout || xylusec_ajax?.xylusec_options?.xylusec_default_view || 'month';
 		const weekStart = parseInt(xylusec_ajax?.xylusec_options?.xylusec_week_start ?? 0);
 		const hideTime = xylusec_ajax?.xylusec_options?.xylusec_hide_time === 'yes';
+		const is24h = !!xylusec_ajax?.is_24h;
+		const i18n = xylusec_ajax?.i18n || {};
 		const fullCalendarViews = { month: 'dayGridMonth', week: 'timeGridWeek', day: 'timeGridDay', list: 'listMonth', };
 
 		if (calendarEl) {
 
-			calendar = new FullCalendar.Calendar(calendarEl, {
+			const FC = window.XylusecFullCalendar || window.FullCalendar;
+			calendar = new FC.Calendar(calendarEl, {
 				initialView: fullCalendarViews[defaultView] || 'dayGridMonth',
+				locale: xylusec_ajax?.locale || 'en',
 				firstDay: weekStart,
 				displayEventTime: !hideTime,
 				eventDisplay: 'auto',
@@ -61,31 +65,44 @@
 					center: 'title',
 					right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth'
 				},
+				buttonText: {
+					today: i18n.today || 'Today',
+					month: i18n.month || 'Month',
+					week: i18n.week || 'Week',
+					day: i18n.day || 'Day',
+					list: i18n.list || 'List'
+				},
+				buttonHints: {
+					prev: i18n.prev || 'Previous',
+					next: i18n.next || 'Next',
+					today: i18n.today || 'Today'
+				},
 				height: 'auto',
 				contentHeight: 'auto',
 				fixedWeekCount: false,
 				views: {
 					dayGridMonth: {
-						buttonText: 'Month',
+						buttonText: i18n.month || 'Month',
 						dayMaxEventRows: true,
 					},
 					timeGridWeek: {
-						buttonText: 'Week',
-						allDaySlot: false
+						buttonText: i18n.week || 'Week',
+						allDaySlot: true
 					},
 					timeGridDay: {
-						buttonText: 'Day',
-						allDaySlot: false
+						buttonText: i18n.day || 'Day',
+						allDaySlot: true
 					},
 					listMonth: {
-						buttonText: 'List',
-						noEventsContent: 'No events to display'
+						buttonText: i18n.list || 'List',
+						noEventsContent: i18n.no_events || 'No events to display'
 					}
 				},
 				eventTimeFormat: {
 					hour: '2-digit',
 					minute: '2-digit',
-					meridiem: 'short'
+					hour12: !is24h,
+					meridiem: is24h ? false : 'short'
 				},
 				events: function (fetchInfo, successCallback, failureCallback) {
 					const startTimestamp = Math.floor(fetchInfo.start.getTime() / 1000);
@@ -289,8 +306,8 @@
 		const buttonTextColor = xylusec_ajax?.xylusec_options?.xylusec_text_color || '#FFFFFF';
 
 		setTimeout(() => {
-			// 1. FullCalendar default buttons
-			document.querySelectorAll('.fc .fc-button').forEach(btn => {
+			// 1. FullCalendar default buttons (exclude mini calendar which has its own light pill styling)
+			document.querySelectorAll('#xylusec-calendar .fc-button').forEach(btn => {
 				btn.style.backgroundColor = buttonBgColor;
 				btn.style.color = buttonTextColor;
 				btn.style.borderColor = buttonBgColor;
@@ -780,8 +797,11 @@
 		if (miniCalendarEl) {
 			const weekStart = parseInt(xylusec_ajax?.xylusec_options?.xylusec_week_start ?? 0);
 			const hideTime = xylusec_ajax?.xylusec_options?.xylusec_hide_time === 'yes';
-			var miniCalendar = new FullCalendar.Calendar(miniCalendarEl, {
+			const i18n = xylusec_ajax?.i18n || {};
+			const FC = window.XylusecFullCalendar || window.FullCalendar;
+			var miniCalendar = new FC.Calendar(miniCalendarEl, {
 				initialView: 'dayGridMonth',
+				locale: xylusec_ajax?.locale || 'en',
 				firstDay: weekStart,
 				displayEventTime: !hideTime,
 				eventDisplay: 'auto',
@@ -789,6 +809,10 @@
 					left: 'prev',
 					center: 'title',
 					right: 'next'
+				},
+				buttonHints: {
+					prev: i18n.prev || 'Previous',
+					next: i18n.next || 'Next'
 				},
 				height: 'auto',
 				fixedWeekCount: false,
@@ -858,14 +882,16 @@
 			const container = $('.xylusec-mini-event-row-container');
 			const spinner = $('.xylusec-mini-spinner-main');
 			const noEvents = $('.xylusec-mini-no-events');
+			const i18n = xylusec_ajax?.i18n || {};
 
 			spinner.show();
 			noEvents.hide();
 
 			if (isMonthLoad) {
-				container.html('<div class="xylusec-mini-placeholder-message">Loading events for this month...</div>');
+				container.html('<div class="xylusec-mini-placeholder-message">' + (i18n.loading_month || 'Loading events for this month...') + '</div>');
 			} else {
-				container.html('<div class="xylusec-mini-placeholder-message">Loading events for ' + dateFrom + '...</div>');
+				const loadingDateMsg = (i18n.loading_date || 'Loading events for %s...').replace('%s', dateFrom);
+				container.html('<div class="xylusec-mini-placeholder-message">' + loadingDateMsg + '</div>');
 			}
 
 			$.ajax({
@@ -887,16 +913,16 @@
 					} else {
 						container.html('');
 						if (isMonthLoad) {
-							noEvents.text('No events available for this month.');
+							noEvents.text(i18n.no_events_month || 'No events available for this month.');
 						} else {
-							noEvents.text('No events available on this date.');
+							noEvents.text(i18n.no_events_date || 'No events available on this date.');
 						}
 						noEvents.show();
 					}
 				},
 				error: function () {
 					spinner.hide();
-					container.html('<div class="xylusec-mini-placeholder-message">Error loading events. Please try again.</div>');
+					container.html('<div class="xylusec-mini-placeholder-message">' + (i18n.error_loading || 'Error loading events. Please try again.') + '</div>');
 				}
 			});
 		}

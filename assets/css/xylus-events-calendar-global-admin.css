@@ -79,9 +79,29 @@
     outline: none;
 }
 
-.eec_form_input_group input {
+.eec_form_input_group input:not([type="checkbox"]):not([type="radio"]) {
     width: 100%;
     max-width: 60%;
+}
+
+.eec_form_input_group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    max-width: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.eec_form_row .eec_form_input_group label.eec_all_day_label {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    margin: 0;
 }
 
 .eec_form_input_group select {

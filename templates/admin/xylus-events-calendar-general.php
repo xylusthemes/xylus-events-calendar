@@ -123,6 +123,21 @@ $xylusec_options     = get_option( XYLUSEC_OPTIONS, true );
                         </div>
                     </div>
 
+                    <!-- Event Display Time Format -->
+                    <div class="xylusec-setting-row">
+                        <div class="xylusec-inner-section-1">
+                            <label for="xylusec_time_format"><?php esc_attr_e( 'Time Format', 'xylus-events-calendar' ); ?></label>
+                            <span class="row-desc"><?php esc_attr_e( 'Choose 12-hour (AM/PM) or 24-hour time format for the admin event editor and frontend calendar views.', 'xylus-events-calendar' ); ?></span>
+                        </div>
+                        <div class="xylusec-inner-section-2">
+                            <?php $time_format_val = $xylusec_options['xylusec_time_format'] ?? '12hours'; ?>
+                            <select id="xylusec_time_format" name="xylusec_time_format">
+                                <option value="12hours" <?php selected( $time_format_val, '12hours' ); ?>><?php esc_html_e( '12 Hours (AM/PM)', 'xylus-events-calendar' ); ?></option>
+                                <option value="24hours" <?php selected( $time_format_val, '24hours' ); ?>><?php esc_html_e( '24 Hours (00:00)', 'xylus-events-calendar' ); ?></option>
+                            </select>
+                        </div>
+                    </div>
+
                     <!-- Show Filters Bar -->
                     <div class="xylusec-setting-row">
                         <div class="xylusec-inner-section-1">

@@ -266,10 +266,16 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
                 }
             }
 
-            $hide_time = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
-            $day   = $event_date ? gmdate( 'd', $event_date ) : '';
-            $month = $event_date ? gmdate( 'M', $event_date ) : '';
-            $time  = ( ! $hide_time && $event_date ) ? gmdate( 'h:i A', $event_date ) : '';
+            $hide_time  = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+            $is_all_day = get_post_meta( get_the_ID(), 'event_all_day', true ) === 'yes';
+            $day        = $event_date ? gmdate( 'd', $event_date ) : '';
+            $month      = $event_date ? gmdate( 'M', $event_date ) : '';
+            $time       = '';
+            if ( ! $hide_time && $event_date ) {
+                global $xylusec_events_calendar;
+                $time_format = $xylusec_events_calendar->common->xylusec_get_time_format();
+                $time        = $is_all_day ? __( 'All Day', 'xylus-events-calendar' ) : gmdate( $time_format, $event_date );
+            }
 
             echo '<div class="event-item">';
                 // Left: circular badge
@@ -331,8 +337,14 @@ class Easy_Events_Calendar_Widgets extends WP_Widget {
             }
 
             $hide_time    = isset($this->xylusec_options['xylusec_hide_time']) && $this->xylusec_options['xylusec_hide_time'] === 'yes';
+            $is_all_day   = get_post_meta( get_the_ID(), 'event_all_day', true ) === 'yes';
             $date_display = $event_date ? gmdate( 'M d, Y', $event_date ) : '';
-            $time_display = ( ! $hide_time && $event_date ) ? gmdate( 'h:i A', $event_date ) : '';
+            $time_display = '';
+            if ( ! $hide_time && $event_date ) {
+                global $xylusec_events_calendar;
+                $time_format  = $xylusec_events_calendar->common->xylusec_get_time_format();
+                $time_display = $is_all_day ? __( 'All Day', 'xylus-events-calendar' ) : gmdate( $time_format, $event_date );
+            }
 
             // Featured image
             if ( '' !== get_the_post_thumbnail() ) {
