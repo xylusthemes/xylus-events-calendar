@@ -4,7 +4,7 @@ Tags: calendar, event calendar, eventbrite, meetup, facebook
 Requires at least: 6.4  
 Tested up to: 7.2 
 Requires PHP: 8.0 
-Stable tag: 1.1.9
+Stable tag: 1.2.0
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -187,6 +187,13 @@ Use the following shortcodes to display events on your website:
 ---
 
 == 📜 Changelog ==
+
+= 1.2.0 =
+* ADDED: "All Day Event" option for events across the admin editor and all frontend views.
+* ADDED: "Time Format" (12-Hour / 24-Hour) option in General Settings.
+* FIXED: Single event description now uses `the_content()` for Elementor, blocks, and shortcode support.
+* FIXED: FullCalendar script conflict with third-party FullCalendar plugins.
+* FIXED: Missing datepicker navigation arrow icons and added calendar navigation translation support.
 
 = 1.1.9 =
 * FIXED: Mini Calendar not loading due to `hideTime` JavaScript ReferenceError.
