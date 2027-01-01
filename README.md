@@ -87,6 +87,13 @@ Use `[easy_events_calendar]` for the calendar, `[eec_events_discovery]` for AJAX
 
 ## 🗒️ Changelog
 
+### 1.2.0
+- Added "All Day Event" option for events across the admin editor and all frontend views.
+- Added "Time Format" (12-Hour / 24-Hour) option in General Settings.
+- Fixed single event description to use `the_content()` for Elementor, blocks, and shortcode support.
+- Fixed FullCalendar script conflict with third-party FullCalendar plugins.
+- Fixed missing datepicker navigation arrow icons and added calendar navigation translation support.
+
 ### 1.1.9
 - Fixed Mini Calendar not loading due to `hideTime` JavaScript ReferenceError.
 
