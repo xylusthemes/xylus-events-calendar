@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Xylus Themes
+# Copyright (C) 2027 Xylus Themes
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T10:17:09+00:00\n"
+"POT-Creation-Date: 2027-01-01T05:26:27+00:00\n"
 "Project-Id-Version: Easy Events Calendar : All-in-One Events Calendar with Social Event, Eventbrite, Meetup, Google & iCal Import Support 1.1.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xylus-events-calendar\n"
 "X-Domain: xylus-events-calendar\n"
