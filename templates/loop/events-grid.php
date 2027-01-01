@@ -85,7 +85,9 @@ if ( $query->have_posts() ) : ?>
 								</svg>
 								<?php 
 								$xylusec_hide_time   = is_array( $xylusec_options ) && isset( $xylusec_options['xylusec_hide_time'] ) && $xylusec_options['xylusec_hide_time'] === 'yes';
-								$xylusec_time_format = get_option( 'time_format' );
+								$xylusec_is_all_day  = get_post_meta( $xylusec_event_id, 'event_all_day', true ) === 'yes';
+								$xylusec_no_time     = $xylusec_hide_time || $xylusec_is_all_day;
+								$xylusec_time_format = $xylusec_events_calendar->common->xylusec_get_time_format();
 								$xylusec_date_format = 'M j, Y';
 								
 								// Get formatted parts
@@ -97,14 +99,17 @@ if ( $query->have_posts() ) : ?>
 								if ( $xylusec_end_ts ) {
 									if ( gmdate( 'Ymd', $xylusec_start_ts ) === gmdate( 'Ymd', $xylusec_end_ts ) ) {
 										// Same day: Date, Time - Time
-										echo esc_html( $xylusec_hide_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time . ' - ' . $xylusec_e_time );
+										echo esc_html( $xylusec_no_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time . ' - ' . $xylusec_e_time );
 									} else {
 										// Different days: Date Time - Date Time
-										echo esc_html( $xylusec_hide_time ? date_i18n( 'M j', $xylusec_start_ts ) . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) : date_i18n( 'M j', $xylusec_start_ts ) . ', ' . $xylusec_s_time . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) . ', ' . $xylusec_e_time );
+										echo esc_html( $xylusec_no_time ? date_i18n( 'M j', $xylusec_start_ts ) . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) : date_i18n( 'M j', $xylusec_start_ts ) . ', ' . $xylusec_s_time . ' - ' . date_i18n( 'M j, Y', $xylusec_end_ts ) . ', ' . $xylusec_e_time );
 									}
 								} else {
 									// No end date/time
-									echo esc_html( $xylusec_hide_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time );
+									echo esc_html( $xylusec_no_time ? $xylusec_s_date : $xylusec_s_date . ', ' . $xylusec_s_time );
+								}
+								if ( $xylusec_is_all_day && ! $xylusec_hide_time ) {
+									echo esc_html( ' (' . __( 'All Day', 'xylus-events-calendar' ) . ')' );
 								}
 								?>
 							</span>

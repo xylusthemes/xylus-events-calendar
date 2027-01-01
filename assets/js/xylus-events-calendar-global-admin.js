@@ -51,6 +51,15 @@
 			init_all_pickers();
 		});
 
+		// All Day Event Toggle
+		jQuery(document).on('change', '#event_all_day', function() {
+			if (jQuery(this).is(':checked')) {
+				jQuery('.eec_time_dropdowns').hide();
+			} else {
+				jQuery('.eec_time_dropdowns').show();
+			}
+		});
+
 		// Recurrence UI Toggles - use delegation for Gutenberg compatibility
 		jQuery(document).on('change', '#event_recurrence_type', function() {
 			var type = jQuery(this).val();

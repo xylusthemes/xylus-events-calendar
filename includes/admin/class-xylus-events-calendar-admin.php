@@ -590,6 +590,7 @@ class Xylus_Events_Calendar_Admin
 				'xylusec_direct_link' => $direct_link,
 				'xylusec_event_slug' => $event_slug,
 				'xylusec_hide_time' => $hide_time,
+				'xylusec_time_format' => esc_attr(sanitize_text_field(wp_unslash($_POST['xylusec_time_format'] ?? '12hours'))),
 				'xylusec_filter_show_category' => isset($_POST['xylusec_filter_show_category']) ? 'yes' : 'no',
 				'xylusec_filter_show_tag' => isset($_POST['xylusec_filter_show_tag']) ? 'yes' : 'no',
 				'xylusec_filter_show_venue' => isset($_POST['xylusec_filter_show_venue']) ? 'yes' : 'no',

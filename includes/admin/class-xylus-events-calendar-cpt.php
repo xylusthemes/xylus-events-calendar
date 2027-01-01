@@ -442,7 +442,18 @@ class Xylus_Events_Calendar_CPT {
 
 		$start_date     = get_post_meta( $post->ID, 'event_start_date', true );
 		$end_date       = get_post_meta( $post->ID, 'event_end_date', true );
+		$is_all_day     = get_post_meta( $post->ID, 'event_all_day', true );
 		$today          = current_time( 'Y-m-d' );
+
+		$is_24h = function_exists( 'xylusec_xt_events_calendar' ) && xylusec_xt_events_calendar()->common->xylusec_is_24h_format();
+		if ( $is_24h ) {
+			if ( ! empty( $start_hour ) && ! empty( $start_meridian ) ) {
+				$start_hour = gmdate( 'H', strtotime( $start_hour . ':00 ' . $start_meridian ) );
+			}
+			if ( ! empty( $end_hour ) && ! empty( $end_meridian ) ) {
+				$end_hour = gmdate( 'H', strtotime( $end_hour . ':00 ' . $end_meridian ) );
+			}
+		}
 
 		// Set today's date as default if empty
 		if ( empty( $start_date ) ) {
@@ -469,26 +480,42 @@ class Xylus_Events_Calendar_CPT {
 			<h3><?php esc_attr_e( 'Time & Date', 'xylus-events-calendar' ); ?></h3>
 			<hr>
 			<div class="eec_form_row">
+				<label for="event_all_day"><?php esc_attr_e( 'All Day Event', 'xylus-events-calendar' ); ?>:</label>
+				<div class="eec_form_input_group">
+					<label class="eec_all_day_label" for="event_all_day">
+						<input type="checkbox" name="event_all_day" id="event_all_day" value="yes" <?php checked( $is_all_day, 'yes' ); ?> />
+						<span><?php esc_html_e( 'This is an all-day event', 'xylus-events-calendar' ); ?></span>
+					</label>
+				</div>
+			</div>
+
+			<div class="eec_form_row">
 				<label for="event_start_date"><?php esc_attr_e( 'Start Date & Time', 'xylus-events-calendar' ); ?>:</label>
 				<div class="eec_form_input_group">
-					<input type="text" name="event_start_date" class="xt_datepicker" id="event_start_date" value="<?php echo esc_attr( $start_date ); ?>" /> @ 
-					<?php
-						$this->generate_dropdown( 'event_start', 'hour', $start_hour );
-						$this->generate_dropdown( 'event_start', 'minute', $start_minute );
-						$this->generate_dropdown( 'event_start', 'meridian', $start_meridian );
-					?>
+					<input type="text" name="event_start_date" class="xt_datepicker" id="event_start_date" value="<?php echo esc_attr( $start_date ); ?>" />
+					<span class="eec_time_dropdowns" style="<?php echo ( $is_all_day === 'yes' ) ? 'display:none;' : ''; ?>">
+						@
+						<?php
+							$this->generate_dropdown( 'event_start', 'hour', $start_hour );
+							$this->generate_dropdown( 'event_start', 'minute', $start_minute );
+							$this->generate_dropdown( 'event_start', 'meridian', $start_meridian );
+						?>
+					</span>
 				</div>
 			</div>
 
 			<div class="eec_form_row">
 				<label for="event_end_date"><?php esc_attr_e( 'End Date & Time', 'xylus-events-calendar' ); ?>:</label>
 				<div class="eec_form_input_group">
-					<input type="text" name="event_end_date" class="xt_datepicker" id="event_end_date" value="<?php echo esc_attr( $end_date ); ?>" /> @ 
-					<?php
-						$this->generate_dropdown( 'event_end', 'hour', $end_hour );
-						$this->generate_dropdown( 'event_end', 'minute', $end_minute );
-						$this->generate_dropdown( 'event_end', 'meridian', $end_meridian );
-					?>
+					<input type="text" name="event_end_date" class="xt_datepicker" id="event_end_date" value="<?php echo esc_attr( $end_date ); ?>" />
+					<span class="eec_time_dropdowns" style="<?php echo ( $is_all_day === 'yes' ) ? 'display:none;' : ''; ?>">
+						@
+						<?php
+							$this->generate_dropdown( 'event_end', 'hour', $end_hour );
+							$this->generate_dropdown( 'event_end', 'minute', $end_minute );
+							$this->generate_dropdown( 'event_end', 'meridian', $end_meridian );
+						?>
+					</span>
 				</div>
 			</div>
 		</div>
@@ -678,21 +705,20 @@ class Xylus_Events_Calendar_CPT {
 			return;
 		}
 		$select_name = $start_end . '_' . $type;
+		$is_24h      = function_exists( 'xylusec_xt_events_calendar' ) && xylusec_xt_events_calendar()->common->xylusec_is_24h_format();
 		if ( $type == 'hour' ) {
 			?>
 			<select name="<?php echo esc_attr( $select_name ); ?>">
-				<option value="01" <?php selected( $selected, '01' ); ?>>01</option>
-				<option value="02" <?php selected( $selected, '02' ); ?>>02</option>
-				<option value="03" <?php selected( $selected, '03' ); ?>>03</option>
-				<option value="04" <?php selected( $selected, '04' ); ?>>04</option>
-				<option value="05" <?php selected( $selected, '05' ); ?>>05</option>
-				<option value="06" <?php selected( $selected, '06' ); ?>>06</option>
-				<option value="07" <?php selected( $selected, '07' ); ?>>07</option>
-				<option value="08" <?php selected( $selected, '08' ); ?>>08</option>
-				<option value="09" <?php selected( $selected, '09' ); ?>>09</option>
-				<option value="10" <?php selected( $selected, '10' ); ?>>10</option>
-				<option value="11" <?php selected( $selected, '11' ); ?>>11</option>
-				<option value="12" <?php selected( $selected, '12' ); ?>>12</option>
+				<?php
+				$max_hour = $is_24h ? 23 : 12;
+				$min_hour = $is_24h ? 0 : 1;
+				for ( $h = $min_hour; $h <= $max_hour; $h++ ) {
+					$val = str_pad( (string) $h, 2, '0', STR_PAD_LEFT );
+					?>
+					<option value="<?php echo esc_attr( $val ); ?>" <?php selected( $selected, $val ); ?>><?php echo esc_html( $val ); ?></option>
+					<?php
+				}
+				?>
 			</select>
 			<?php
 		} elseif ( $type == 'minute' ) {
@@ -713,6 +739,9 @@ class Xylus_Events_Calendar_CPT {
 			</select>
 			<?php
 		} elseif ( $type == 'meridian' ) {
+			if ( $is_24h ) {
+				return;
+			}
 			?>
 			<select name="<?php echo esc_attr( $select_name ); ?>">
 				<option value="am" <?php selected( $selected, 'am' ); ?>>am</option>
@@ -747,6 +776,7 @@ class Xylus_Events_Calendar_CPT {
 		}
 
 		// Event Date & time Details
+		$event_all_day        = ( isset( $_POST['event_all_day'] ) && sanitize_text_field( wp_unslash( $_POST['event_all_day'] ) ) === 'yes' ) ? 'yes' : 'no';
 		$event_start_date     = isset( $_POST['event_start_date'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_date'] ) ) : '';
 		$event_end_date       = isset( $_POST['event_end_date'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_date'] ) ) : '';
 
@@ -758,17 +788,36 @@ class Xylus_Events_Calendar_CPT {
 		if ( empty( $event_end_date ) ) {
 			$event_end_date = $today;
 		}
-		$event_start_hour     = isset( $_POST['event_start_hour'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_hour'] ) ) : '';
-		$event_start_minute   = isset( $_POST['event_start_minute'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_minute'] ) ) : '';
-		$event_start_meridian = isset( $_POST['event_start_meridian'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_meridian'] ) ) : '';
-		$event_end_hour       = isset( $_POST['event_end_hour'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_hour'] ) ) : '';
-		$event_end_minute     = isset( $_POST['event_end_minute'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_minute'] ) ) : '';
-		$event_end_meridian   = isset( $_POST['event_end_meridian'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_meridian'] ) ) : '';
+		if ( $event_all_day === 'yes' ) {
+			$event_start_hour     = '12';
+			$event_start_minute   = '00';
+			$event_start_meridian = 'am';
+			$event_end_hour       = '11';
+			$event_end_minute     = '59';
+			$event_end_meridian   = 'pm';
+			$start_ts             = strtotime( $event_start_date . ' 00:00:00' );
+			$end_ts               = strtotime( $event_end_date . ' 23:59:59' );
+		} else {
+			$event_start_hour     = isset( $_POST['event_start_hour'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_hour'] ) ) : '';
+			$event_start_minute   = isset( $_POST['event_start_minute'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_minute'] ) ) : '';
+			$event_start_meridian = isset( $_POST['event_start_meridian'] ) ? sanitize_text_field( wp_unslash( $_POST['event_start_meridian'] ) ) : '';
+			$event_end_hour       = isset( $_POST['event_end_hour'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_hour'] ) ) : '';
+			$event_end_minute     = isset( $_POST['event_end_minute'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_minute'] ) ) : '';
+			$event_end_meridian   = isset( $_POST['event_end_meridian'] ) ? sanitize_text_field( wp_unslash( $_POST['event_end_meridian'] ) ) : '';
 
-		$start_time = $event_start_date . ' ' . $event_start_hour . ':' . $event_start_minute . ' ' . $event_start_meridian;
-		$end_time   = $event_end_date . ' ' . $event_end_hour . ':' . $event_end_minute . ' ' . $event_end_meridian;
-		$start_ts   = strtotime( $start_time );
-		$end_ts     = strtotime( $end_time );
+			$start_time = trim( $event_start_date . ' ' . $event_start_hour . ':' . $event_start_minute . ' ' . $event_start_meridian );
+			$end_time   = trim( $event_end_date . ' ' . $event_end_hour . ':' . $event_end_minute . ' ' . $event_end_meridian );
+			$start_ts   = strtotime( $start_time );
+			$end_ts     = strtotime( $end_time );
+			if ( empty( $event_start_meridian ) && $start_ts ) {
+				$event_start_hour     = gmdate( 'h', $start_ts );
+				$event_start_meridian = gmdate( 'a', $start_ts );
+			}
+			if ( empty( $event_end_meridian ) && $end_ts ) {
+				$event_end_hour     = gmdate( 'h', $end_ts );
+				$event_end_meridian = gmdate( 'a', $end_ts );
+			}
+		}
 		
 		// Event Recurrence Details
 		$event_recurrence_type     = isset( $_POST['event_recurrence_type'] ) ? sanitize_text_field( wp_unslash( $_POST['event_recurrence_type'] ) ) : 'none';
@@ -784,6 +833,7 @@ class Xylus_Events_Calendar_CPT {
 
 		// Save Event Data
 		// Date & Time
+		update_post_meta( $post_id, 'event_all_day', $event_all_day );
 		update_post_meta( $post_id, 'event_start_date', $event_start_date );
 		update_post_meta( $post_id, 'event_start_hour', $event_start_hour );
 		update_post_meta( $post_id, 'event_start_minute', $event_start_minute );
